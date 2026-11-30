@@ -2,7 +2,7 @@
 
 # Load environment variables
 if [ -f .env.ids ]; then
-    source .env.ids
+    source ./.env.ids
 else
     echo ".env file not found!"
     exit 1
