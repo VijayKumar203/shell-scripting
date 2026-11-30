@@ -44,4 +44,4 @@ do
 done
 
 # How to run this script
-# sudo sh roboshop.sh mongodb catalogue frontend rabbitmq
+# sh roboshop.sh mongodb catalogue frontend rabbitmq
