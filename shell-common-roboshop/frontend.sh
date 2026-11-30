@@ -2,6 +2,8 @@
 
 source ./common.sh
 
+nginx_setup
+
 rm -rf /usr/share/nginx/html/* 
 VALIDATE "Removing exist code"
 
