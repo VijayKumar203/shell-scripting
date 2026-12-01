@@ -8,3 +8,5 @@ if [ ! -d $SOURCE_DIR ]; then
 else
     echo "Exist"
 fi
+
+FILES_TO_DELETE=$(find $SOURCE_DIR -name "*.log" -type f -mtime +14)
