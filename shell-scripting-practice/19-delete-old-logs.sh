@@ -21,16 +21,18 @@ echo "Script start executed at: $(date)" | tee -a $LOG_FILE
 
 SOURCE_DIR=/home/ec2-user/app-logs
 
-if [ ! -d $SOURCE_DIR ]; then
+if [ ! -d $SOURCE_DIR ]; then # [-d $SOURCE_DIR] Checks whether that directory is present or not
     echo -e "$R Error: $SOURCE_DIR does not exist"
     exit 1
 fi
 
 FILES_TO_DELETE=$(find $SOURCE_DIR -name "*.log" -type f -mtime +14)
 
-while IFS= read -r filepath
+while IFS= read -r filepath # Internal Field Separator IFS 
 do
     echo "Deleting the file: $filepath"
     rm -rf $filepath
     echo "Deleted the file: $filepath"
-done <<< $FILES_TO_DELETE
+done <<< $FILES_TO_DELETE   # Reads input from a file
+# <   → Read from a file.
+# <<< → Pass a string.
