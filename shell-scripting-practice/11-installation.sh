@@ -2,7 +2,7 @@
 
 USERID=$(id -u)
 
-if [ $USERID -ne 0 ]; then
+if [ $USERID -ne 0 ]; then # root user_id is 0
     echo "ERROR:: Please run this script with root privelege"
     exit 1 # failure is other than 0
 fi
