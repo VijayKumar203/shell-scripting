@@ -10,7 +10,6 @@
 # done
 # echo "Times up!"
 
-DIR=$(sh /home/ec2-user/shell-scripting/shell-scripting-practice/18-script-calling.sh)
 while IFS= read -r line # Internal Field Separator IFS 
 do
     # Process each line here
