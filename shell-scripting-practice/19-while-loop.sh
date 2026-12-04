@@ -22,4 +22,4 @@ while IFS= read -r line; do
     # if [[ "$line" == "specific_text" ]]; then
     #    echo "Found specific text!"
     # fi
-done <<< /home/ec2-user/shell-scripting/shell-scripting-practice/18-script-calling.sh
+done < /home/ec2-user/shell-scripting/shell-scripting-practice/18-script-calling.sh
