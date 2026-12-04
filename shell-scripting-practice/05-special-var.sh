@@ -1,6 +1,6 @@
 #!/bin/bash
 
-echo "All arguments separately: $@"
+echo "All arguments separately: "$@""
 echo "All arguments as a single word (when unquoted): "$*""
 echo "Total number of arguments: $#"
 echo "Script name: $0"
