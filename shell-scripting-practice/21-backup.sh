@@ -25,7 +25,7 @@ USAGE(){
 }
 
 ### Check SOURCE_DIR and DEST_DIR passed or not ####
-if [ $@ -lt 2 ]; then
+if [ $# -lt 2 ]; then
     USAGE
 fi
 
