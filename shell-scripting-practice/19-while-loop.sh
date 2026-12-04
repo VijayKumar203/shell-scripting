@@ -13,8 +13,7 @@
 
 # echo "Times up!"
 
-while IFS= read -r line
-do
+while IFS= read -r line; do
     # Process each line here
     echo "Processing line: $line"
     # Example: you can perform other operations with the $line variable
@@ -23,4 +22,4 @@ do
     # if [[ "$line" == "specific_text" ]]; then
     #    echo "Found specific text!"
     # fi
-done <<< 18-script-calling.sh
+done <<< /home/ec2-user/shell-scripting/shell-scripting-practice/18-script-calling.sh
