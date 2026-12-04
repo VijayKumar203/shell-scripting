@@ -33,6 +33,6 @@ do
     echo "Deleting the file: $filepath"
     # rm -rf $filepath
     # echo "Deleted the file: $filepath"
-done < $FILES_TO_DELETE   # Reads input from a file
+done <<< $FILES_TO_DELETE   # Reads input from a file
 # <   → Read from a file.
 # <<< → Pass a string.
