@@ -21,4 +21,4 @@ do
     # if [[ "$line" == "specific_text" ]]; then
     #    echo "Found specific text!"
     # fi
-done < $DIR
+done <<< $DIR
