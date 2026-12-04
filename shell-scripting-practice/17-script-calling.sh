@@ -7,5 +7,5 @@ source ./18-script-calling.sh   # source <script-name> runs in same process
 NAME=INDIA
 echo "My Country: $NAME"
 echo -e "$B PID $N of $Y SCRITP-1: $G $$ $N" # Here colours are declared in the source script file only displays colours when source <script-name> is used before current lines.
-# source ./18-script-calling.sh
+source ./18-script-calling.sh
 # sh will run the file source will use the file
