@@ -21,4 +21,6 @@ do
     # if [[ "$line" == "specific_text" ]]; then
     #    echo "Found specific text!"
     # fi
-done << 18-script-calling.sh
+done << EOF
+18-script-calling.sh
+EOF
