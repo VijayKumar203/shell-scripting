@@ -31,8 +31,8 @@ FILES_TO_DELETE=$(find $SOURCE_DIR -name "*.log" -type f -mtime +14) # find <whe
 while IFS= read -r filepath # Internal Field Separator IFS 
 do
     echo "Deleting the file: $filepath"
-    rm -rf $filepath
-    echo "Deleted the file: $filepath"
+    # rm -rf $filepath
+    # echo "Deleted the file: $filepath"
 done < $FILES_TO_DELETE   # Reads input from a file
 # <   → Read from a file.
 # <<< → Pass a string.
