@@ -1,22 +1,24 @@
 #!/bin/bash
 
-count=5
-echo "Starting countdown..."
-while [ $count -gt 0 ]
-do
-  echo "Time left: $count"
-  sleep 1 # Pause for 1 second
-  count=$((count - 1)) # Decrement the count
-done
-echo "Times up!"
+# count=5
+# echo "Starting countdown..."
+# while [ $count -gt 0 ]
+# do
+#   echo "Time left: $count"
+#   sleep 1 # Pause for 1 second
+#   count=$((count - 1)) # Decrement the count
+# done
+# echo "Times up!"
 
-# while IFS= read -r line; do
-#     # Process each line here
-#     echo "Processing line: $line"
-#     # Example: you can perform other operations with the $line variable
-#     # For instance:
-#     # some_command "$line"
-#     # if [[ "$line" == "specific_text" ]]; then
-#     #    echo "Found specific text!"
-#     # fi
-# done < /home/ec2-user/shell-scripting/shell-scripting-practice/18-script-calling.sh
+DIR=$(sh /home/ec2-user/shell-scripting/shell-scripting-practice/18-script-calling.sh)
+while IFS= read -r line # Internal Field Separator IFS 
+do
+    # Process each line here
+    echo "Processing line: $line"
+    # Example: you can perform other operations with the $line variable
+    # For instance:
+    # some_command "$line"
+    # if [[ "$line" == "specific_text" ]]; then
+    #    echo "Found specific text!"
+    # fi
+done < $DIR
