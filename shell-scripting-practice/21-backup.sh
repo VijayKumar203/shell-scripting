@@ -32,3 +32,19 @@ if [ $# -lt 2 ]; then
     USAGE
 fi
 
+if [ ! -d $SOURCE_DIR ]; then # [-d $SOURCE_DIR] Checks whether that directory is present or not
+    echo -e "$R Error: $SOURCE_DIR does not exist"
+    exit 1
+fi
+
+if [ ! -d $DEST_DIR ]; then # [-d $DEST_DIR] Checks whether that directory is present or not
+    echo -e "$R Error: $DEST_DIR does not exist"
+    exit 1
+fi
+
+### Find the files ####
+FILES_TO_BACKUP=$(find $SOURCE_DIR -name "*.log" -type f -mtime +$DAYS) # find <where-to-find> -name "*.log" -mtime +14
+
+if [ ! -z "$FILES_TO_BACKUP" ]; then
+    echo -e "$Y INFO: Found files to backup from $SOURCE_DIR older than $DAYS days"
+fi
