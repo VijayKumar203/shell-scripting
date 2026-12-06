@@ -53,7 +53,7 @@ if [ ! -z "$FILES_TO_BACKUP" ]; then # Checks whether the variable is empty or n
     echo $FILES_TO_BACKUP | zip -@ -j "$ZIP_FILE" # zip the files and store in destination directory
 
     ### Check Archival is successful or not ####
-    if [ -f $ZIP_FILE]; then
+    if [ -f $ZIP_FILE ]; then
         echo -e "$G INFO: Archival is successful $N"
 
         ### Delete the files after successful archival ####
