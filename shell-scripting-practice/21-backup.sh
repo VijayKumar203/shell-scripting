@@ -50,7 +50,7 @@ if [ ! -z "$FILES_TO_BACKUP" ]; then # Checks whether the variable is empty or n
     TIME_STAMP=$(date +%F-%H-%M)
     ZIP_FILE="$DEST_DIR/backup-$TIME_STAMP.zip"
     echo -e "$Y Zip file name: $ZIP_FILE $N"
-    echo $FILES_TO_BACKUP | zip -@ -j "$ZIP_FILE" # zip the files and store in destination directory
+    find $FILES_TO_BACKUP | zip -@ -j "$ZIP_FILE" # zip the files and store in destination directory
 
     ### Check Archival is successful or not ####
     if [ -f $ZIP_FILE ]; then
