@@ -19,7 +19,7 @@ fi
 mkdir -p $LOGS_FOLDER
 echo "Script start executed at: $(date)" | tee -a $LOG_FILE 
 
-SOURCE_DIR=/home/ec2-user/app-logs
+SOURCE_DIR=/home/ec2-user/source-dir
 
 if [ ! -d $SOURCE_DIR ]; then # [-d $SOURCE_DIR] Checks whether that directory is present or not
     echo -e "$R Error: $SOURCE_DIR does not exist"

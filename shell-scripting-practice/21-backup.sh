@@ -43,8 +43,29 @@ if [ ! -d $DEST_DIR ]; then # [-d $DEST_DIR] Checks whether that directory is pr
 fi
 
 ### Find the files ####
-FILES_TO_BACKUP=$(find $SOURCE_DIR -name "*.log" -type f -mtime +$DAYS) # find <where-to-find> -name "*.log" -mtime +14
+FILES_TO_BACKUP=$(find $SOURCE_DIR -name "*.log" -type f -mtime +$DAYS) # find command to find the files older than 14 days and store in variable FILES_TO_BACKUP
 
-if [ ! -z "$FILES_TO_BACKUP" ]; then
+if [ ! -z "$FILES_TO_BACKUP" ]; then # Checks whether the variable is empty or not
     echo -e "$Y INFO: Found files to backup from $SOURCE_DIR older than $DAYS days"
+    TIME_STAMP=$(date +%F-%H-%M)
+    ZIP_FILE="$DEST_DIR/backup-$TIME_STAMP.zip"
+    echo -e "$Y Zip file name: $ZIP_FILE $N"
+    echo $FILES_TO_BACKUP | zip -@ -j "$ZIP_FILE" # zip the files and store in destination directory
+
+    ### Check Archival is successful or not ####
+    if [ -f $ZIP_FILE]; then
+        echo -e "$G INFO: Archival is successful $N"
+
+        ### Delete the files after successful archival ####
+        while IFS= read -r filepath
+        do
+            echo -e "Deleting the file : $filepath"
+            rm -rf $filepath
+            echo -e "$G INFO: Deleted the file : $filepath $N"
+        done <<< $FILES_TO_BACKUP
+    else
+        echo -e "$R ERROR: Archival is failed $N"
+    fi
+else
+    echo -e "INFO: No files found to backup from $SOURCE_DIR older than $DAYS days $Y SKIPPING Archiving $N"
 fi
