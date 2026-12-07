@@ -12,7 +12,8 @@ DAYS=${3:-14} # check days if not provided considered as 14 days
 
 LOGS_FOLDER="/var/log/shell-script"
 SCRIPT_NAME=$( echo $0 | cut -d "." -f1 )
-LOG_FILE="$LOGS_FOLDER/$SCRIPT_NAME.log"
+# LOG_FILE="$LOGS_FOLDER/$SCRIPT_NAME.log"
+LOG_FILE="$LOGS_FOLDER/backup.log" # modified to run the script as command
 
 if [ $USERID -ne 0 ]; then
     echo -e $R"ERROR:: Please run this script with root privelege $N"
@@ -50,6 +51,23 @@ if [ ! -z "$FILES_TO_BACKUP" ]; then # Checks whether the variable is empty or n
     TIME_STAMP=$(date +%F-%H-%M)
     ZIP_FILE="$DEST_DIR/backup-$TIME_STAMP.zip"
     echo -e "$Y Zip file name: $ZIP_FILE $N"
+
+    # Need to install zip package if not installed
+    # Check zip package installed or not
+    dnf list installed zip
+    if [ $? -ne 0 ]; then
+        echo -e "$Y INFO: zip package is not installed, installing zip package $N"
+        dnf install zip -y
+        if [ $? -ne 0 ]; then
+            echo -e "$R ERROR: zip package installation is failed $N"
+            exit 1
+        else
+            echo -e "$G INFO: zip package installation is successful $N"
+        fi
+    else
+        echo -e "$G INFO: zip package is already installed $N"
+    fi
+
     find $FILES_TO_BACKUP | zip -@ -j "$ZIP_FILE" # zip the files and store in destination directory
 
     ### Check Archival is successful or not ####
