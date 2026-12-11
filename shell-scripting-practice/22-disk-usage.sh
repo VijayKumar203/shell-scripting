@@ -18,7 +18,7 @@ done <<< $DISK_USAGE
 echo -e "Message Body: $MESSAGE"
 
 if [ -n "$MESSAGE" ]; then
-    sh mail.sh "vijju.vijaykumar.p@gmail.com" "High Disk Usage Alert" "High Disk Usage" "$MESSAGE" "$IP_ADDRESS" "DevOps Team"
+    sh mail.sh "$1" "High Disk Usage Alert" "High Disk Usage" "$MESSAGE" "$IP_ADDRESS" "DevOps Team"
 fi
 
 # TO_ADDRESS=$1
@@ -27,3 +27,5 @@ fi
 # MESSAGE_BODY=$4
 # IP_ADDRESS=$5
 # TO_TEAM=$6
+
+# sh 22-disk-usage.sh your_email@gmail.com

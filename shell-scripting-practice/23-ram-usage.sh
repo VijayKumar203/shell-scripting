@@ -16,8 +16,7 @@ fi
 echo -e "Message Body: $MESSAGE"
 
 if [ -n "$MESSAGE" ]; then
-    sh mail.sh "vijju.vijaykumar.p@gmail.com" "High RAM Usage Alert" "High RAM Usage" "$MESSAGE" "$IP_ADDRESS" "DevOps Team"
-    echo "Some Message is there"
+    sh mail.sh "$1" "High RAM Usage Alert" "High RAM Usage" "$MESSAGE" "$IP_ADDRESS" "DevOps Team"
 fi
 
 # TO_ADDRESS=$1
@@ -26,3 +25,5 @@ fi
 # MESSAGE_BODY=$4
 # IP_ADDRESS=$5
 # TO_TEAM=$6
+
+# sh 23-ram-usage.sh your_email@gmail.com
