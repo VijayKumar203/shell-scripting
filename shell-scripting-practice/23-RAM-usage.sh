@@ -3,9 +3,9 @@
 RAM_USAGE=$(free -m | grep Mem)
 RAM_USED=$(echo $RAM_USAGE | awk '{print $3}')
 RAM_TOTAL=$(echo $RAM_USAGE | awk '{print $2}')
-RAM_PERCENTAGE=$((($RAM_USED/$RAM_TOTAL)*100))
+RAM_PERCENTAGE=$(($RAM_USED/$RAM_TOTAL))
 
-echo "RAM USAGE: $RAM_USAGE MB"
+echo "RAM USAGE: $RAM_USAGE"
 echo "RAM USED: $RAM_USED MB"
 echo "RAM TOTAL: $RAM_TOTAL MB"
 echo "RAM Percentage: $RAM_PERCENTAGE %"
