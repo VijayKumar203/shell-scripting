@@ -15,7 +15,10 @@ fi
 
 echo -e "Message Body: $MESSAGE"
 
-sh mail.sh "vijju.vijaykumar.p@gmail.com" "High RAM Usage Alert" "High RAM Usage" "$MESSAGE" "$IP_ADDRESS" "DevOps Team"
+if [ -n "$MESSAGE" ]; then
+    sh mail.sh "vijju.vijaykumar.p@gmail.com" "High RAM Usage Alert" "High RAM Usage" "$MESSAGE" "$IP_ADDRESS" "DevOps Team"
+    echo "Some Message is there"
+fi
 
 # TO_ADDRESS=$1
 # SUBJECT=$2

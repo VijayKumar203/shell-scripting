@@ -14,6 +14,4 @@ echo -e "Message Body: $MESSAGE"
 if [ -n "$MESSAGE" ]; then
     # sh mail.sh "your_mail@gmail.com" "High CPU Usage Alert" "High CPU Usage" "$MESSAGE" "$IP_ADDRESS" "DevOps Team"
     echo "Some Message is there"
-else
-    echo "Empty"
 fi
