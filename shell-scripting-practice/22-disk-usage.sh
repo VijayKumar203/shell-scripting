@@ -24,3 +24,4 @@ sh mail.sh "vijju.vijaykumar.p@gmail.com" "High Disk Usage Alert" "High Disk Usa
 # ALERT_TYPE=$3
 # MESSAGE_BODY=$4
 # IP_ADDRESS=$5
+# TO_TEAM=$6
