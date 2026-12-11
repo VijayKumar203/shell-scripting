@@ -3,7 +3,7 @@
 RAM_USAGE=$(free -m | grep Mem)
 RAM_USED=$(echo $RAM_USAGE | awk '{print $3}')
 RAM_TOTAL=$(echo $RAM_USAGE | awk '{print $2}')
-RAM_PERCENTAGE=$(echo "scale=2; $RAM_USED/$RAM_TOTAL*100" | bc)
+RAM_PERCENTAGE=$(echo "scale=2; $RAM_USED/$RAM_TOTAL*100")
 
 echo "RAM Usage: $RAM_PERCENTAGE %"
 # RAM_THRESHOLD=2 # In projects we keep it as 75
