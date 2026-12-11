@@ -5,7 +5,10 @@ RAM_USED=$(echo $RAM_USAGE | awk '{print $3}')
 RAM_TOTAL=$(echo $RAM_USAGE | awk '{print $2}')
 RAM_PERCENTAGE=$((($RAM_USED/$RAM_TOTAL)*100))
 
-echo "RAM Usage: $RAM_PERCENTAGE %"
+echo "RAM USAGE: $RAM_USAGE MB"
+echo "RAM USED: $RAM_USED MB"
+echo "RAM TOTAL: $RAM_TOTAL MB"
+echo "RAM Percentage: $RAM_PERCENTAGE %"
 # RAM_THRESHOLD=2 # In projects we keep it as 75
 # IP_ADDRESS=$(curl -s http://169.254.169.254/latest/meta-data/local-ipv4)
 # PUBLIC_IP_ADDRESS=$(curl -s http://169.254.169.254/latest/meta-data/public-ipv4)
