@@ -87,3 +87,5 @@ if [ ! -z "$FILES_TO_BACKUP" ]; then # Checks whether the variable is empty or n
 else
     echo -e "INFO: No files found to backup from $SOURCE_DIR older than $DAYS days $Y SKIPPING Archiving $N"
 fi
+
+# sudo sh 21-backup.sh /home/ec2-user/source-dir /home/ec2-user/destination-dir 14

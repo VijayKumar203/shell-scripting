@@ -40,3 +40,5 @@ do
 done <<< $FILES_TO_DELETE   # Reads input from a file
 # <   → Read from a file.
 # <<< → Pass a string.
+
+# sudo sh 20-delete-old-logs.sh
