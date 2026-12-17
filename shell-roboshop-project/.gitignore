@@ -1,3 +1,5 @@
 
 .env
 .env.ids
+.env.*
+!.env.example
